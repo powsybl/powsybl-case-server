@@ -6,6 +6,7 @@
  */
 package com.powsybl.caseserver;
 
+import co.elastic.clients.transport.rest5_client.low_level.Rest5Client;
 import com.powsybl.caseserver.dto.CaseInfos;
 import com.powsybl.caseserver.elasticsearch.CaseInfosService;
 import com.powsybl.caseserver.service.CaseService;
@@ -14,8 +15,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import org.apache.http.HttpHost;
-import org.elasticsearch.client.RestClient;
+import org.apache.hc.core5.http.HttpHost;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.MediaType;
@@ -35,10 +35,10 @@ public class SupervisionController {
 
     private final SupervisionService supervisionService;
     private final CaseService caseService;
-    private final RestClient restClient;
+    private final Rest5Client restClient;
     private final CaseInfosService caseInfosService;
 
-    public SupervisionController(SupervisionService supervisionService, CaseService caseService, RestClient restClient, CaseInfosService caseInfosService) {
+    public SupervisionController(SupervisionService supervisionService, CaseService caseService, Rest5Client restClient, CaseInfosService caseInfosService) {
         this.supervisionService = supervisionService;
         this.caseService = caseService;
         this.restClient = restClient;
