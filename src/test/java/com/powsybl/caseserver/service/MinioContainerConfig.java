@@ -8,7 +8,6 @@ package com.powsybl.caseserver.service;
 
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
-import org.testcontainers.Testcontainers;
 import org.testcontainers.containers.GenericContainer;
 import org.testcontainers.containers.wait.strategy.HttpWaitStrategy;
 
@@ -45,10 +44,7 @@ public interface MinioContainerConfig {
 
     @DynamicPropertySource
     static void registerAwsProperties(DynamicPropertyRegistry registry) {
-        Integer mappedPort = MINIO_CONTAINER.getFirstMappedPort();
-        Testcontainers.exposeHostPorts(mappedPort);
-        String minioContainerUrl = String.format("http://172.17.0.1:%s", mappedPort);
-
-        registry.add("spring.cloud.aws.endpoint", () -> minioContainerUrl);
+        registry.add("spring.cloud.aws.s3.endpoint",
+                () -> String.format("http://%s:%d", MINIO_CONTAINER.getHost(), MINIO_CONTAINER.getFirstMappedPort()));
     }
 }
